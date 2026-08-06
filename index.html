@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Life Planner — Retirement Workshop | เงินพร้อม เกษียณมั่นใจ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16224a;
+  --ink-soft:#4a5578;
+  --paper:#eef7fb;
+  --card:#ffffff;
+  --mango:#ff9f1c;
+  --coral:#ff5d73;
+  --teal:#00bfa6;
+  --sky:#2e9bf0;
+  --violet:#7b5cf0;
+  --lime:#57cc57;
+  --line:#dbe6f0;
+  --shadow:0 4px 0 rgba(22,34,74,.10), 0 14px 30px rgba(22,34,74,.08);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;
+  font-family:'IBM Plex Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16.5px;
+  line-height:1.75;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(255,159,28,.16), transparent 42%),
+    radial-gradient(circle at 88% 2%, rgba(123,92,240,.16), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(0,191,166,.14), transparent 45%);
+  background-attachment:fixed;
+}
+h1,h2,h3,h4,.display{font-family:'Bai Jamjuree','IBM Plex Sans Thai',sans-serif;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:64px;flex-wrap:nowrap;overflow-x:auto}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:16px;white-space:nowrap}
+.brand .dot{width:13px;height:13px;border-radius:50%;background:var(--coral);box-shadow:9px 0 0 var(--mango),18px 0 0 var(--teal);margin-right:20px}
+.navpills{display:flex;gap:8px;margin-left:auto}
+.navpills a{
+  white-space:nowrap;text-decoration:none;color:var(--ink);
+  font-size:14.5px;font-weight:600;padding:7px 14px;border-radius:999px;
+  border:2px solid transparent;transition:.15s;
+}
+.navpills a:hover,.navpills a:focus-visible{background:#fff;border-color:var(--sky);color:var(--sky)}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 34px}
+.eyebrow{display:inline-block;background:var(--ink);color:#fff;font-weight:600;font-size:13px;letter-spacing:.16em;padding:5px 14px;border-radius:999px;text-transform:uppercase}
+.hero h1{font-size:clamp(34px,5.6vw,58px);line-height:1.12;margin:16px 0 6px;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,transparent 62%, #ffe08a 62%);padding:0 4px}
+.hero .thai-sub{font-size:clamp(19px,2.6vw,25px);font-weight:600;color:var(--ink-soft);margin:0 0 22px}
+.herogrid{display:grid;grid-template-columns:1.35fr .9fr;gap:22px;align-items:start}
+.obj{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px}
+.obj h3{margin:0 0 12px;font-size:20px;color:var(--sky)}
+.obj ul{margin:0;padding-left:0;list-style:none}
+.obj li{padding:6px 0 6px 30px;position:relative;font-weight:500}
+.obj li::before{content:"";position:absolute;left:0;top:14px;width:14px;height:14px;border-radius:4px;background:var(--teal)}
+.obj li:nth-child(2)::before{background:var(--mango)}
+.obj li:nth-child(3)::before{background:var(--coral)}
+.obj li:nth-child(4)::before{background:var(--violet)}
+.obj li:nth-child(5)::before{background:var(--sky)}
+.speaker{
+  background:linear-gradient(140deg,var(--violet),var(--sky));
+  color:#fff;border-radius:var(--r);padding:24px;border:2px solid var(--ink);box-shadow:var(--shadow);
+}
+.speaker .lbl{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:600}
+.speaker .nm{font-family:'Bai Jamjuree',sans-serif;font-size:26px;font-weight:700;line-height:1.3;margin-top:6px}
+.speaker .role{font-weight:500;opacity:.95}
+.speaker .cfp{display:inline-block;margin-top:12px;background:#fff;color:var(--violet);font-weight:700;padding:4px 12px;border-radius:999px;font-size:14px}
+.qrnote{margin-top:14px;background:#fff;border:2px dashed var(--line);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--ink-soft)}
+.qrnote b{color:var(--ink)}
+
+/* ---------- section ---------- */
+.sec{padding:34px 0 10px}
+.sechead{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.secnum{
+  font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:15px;
+  background:var(--ink);color:#fff;padding:5px 14px;border-radius:999px;letter-spacing:.06em;
+}
+.sechead h2{font-size:clamp(25px,3.6vw,36px);margin:0;font-weight:700}
+.seclead{color:var(--ink-soft);max-width:74ch;margin:4px 0 24px;font-weight:500}
+
+/* ---------- worksheet cards ---------- */
+.sheet{
+  background:var(--card);border:2px solid var(--ink);border-radius:var(--r);
+  box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden;
+}
+.sheet > .head{
+  display:flex;align-items:center;gap:12px;padding:14px 22px;
+  border-bottom:2px solid var(--ink);background:var(--mango);color:var(--ink);
+}
+.sheet.s1 > .head{background:#ffd166}
+.sheet.s2 > .head{background:#8ee9d9}
+.sheet.s3 > .head{background:#ffb3bf}
+.sheet.s4 > .head{background:#c3b5ff}
+.sheet.s5 > .head{background:#a8dcff}
+.sheet.s6 > .head{background:#d6f5a8}
+.sheet > .head .tag{
+  font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;
+  background:var(--ink);color:#fff;padding:3px 11px;border-radius:999px;white-space:nowrap;
+}
+.sheet > .head h3{margin:0;font-size:19px;font-weight:700}
+.sheet > .body{padding:20px 22px 24px}
+.sheet .sub{font-weight:600;color:var(--ink-soft);margin:0 0 12px}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:2px solid var(--line);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px;font-variant-numeric:tabular-nums}
+thead th{
+  background:#f4f9ff;color:var(--ink);font-weight:700;text-align:left;
+  padding:11px 13px;border-bottom:2px solid var(--line);vertical-align:bottom;font-size:14.5px;line-height:1.4;
+}
+tbody td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even) td{background:#fbfdff}
+tbody tr:hover td{background:#fff6e5}
+td.num,th.num{text-align:right}
+.lv{display:inline-block;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;font-size:13.5px}
+.lv1{background:var(--teal)}.lv2{background:var(--sky)}.lv3{background:var(--violet)}.lv4{background:var(--coral)}
+.blank{background:repeating-linear-gradient(90deg,#e3edf5 0 8px,transparent 8px 16px);height:20px;border-radius:6px;min-width:110px}
+
+.howto{background:#f4fbff;border-left:6px solid var(--sky);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:16px}
+.howto h4{margin:0 0 6px;font-size:16px;color:var(--sky)}
+.howto ol,.howto ul{margin:0;padding-left:22px}
+.note{background:#fffaf0;border-left:6px solid var(--mango);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:15px}
+.note h4{margin:0 0 6px;font-size:16px;color:#b26b00}
+.note ul{margin:0;padding-left:20px}
+.warn{background:#fff2f4;border-left:6px solid var(--coral);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:15px}
+.warn h4{margin:0 0 6px;font-size:16px;color:#d33952}
+a.src{color:var(--sky);font-weight:600;word-break:break-all}
+
+/* ---------- planner ---------- */
+.plangrid{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+.rail{position:sticky;top:80px}
+.summary{background:var(--ink);color:#fff;border-radius:var(--r);border:2px solid var(--ink);box-shadow:var(--shadow);overflow:hidden}
+.summary .st{padding:14px 20px;background:linear-gradient(120deg,var(--coral),var(--mango));font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:17px;color:var(--ink)}
+.summary .sb{padding:16px 20px 20px}
+.srow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.22)}
+.srow:last-of-type{border-bottom:none}
+.srow .k{font-size:14.5px;opacity:.85;font-weight:500}
+.srow .v{font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.srow.big .v{font-size:24px;color:var(--mango)}
+.srow.gap .v{color:#ff8fa0}
+.srow.ok .v{color:#7ef2c8}
+.meter{margin:14px 0 4px;height:22px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;position:relative;border:2px solid rgba(255,255,255,.25)}
+.meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--lime));transition:width .45s cubic-bezier(.4,0,.2,1)}
+.meter .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-family:'Bai Jamjuree',sans-serif}
+.mlabel{font-size:13px;opacity:.8;text-align:center}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{
+  flex:1;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;
+  font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:15px;background:#fff;color:var(--ink);
+  transition:transform .12s, box-shadow .12s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn.primary{background:var(--mango)}
+.btn.ghost{background:#fff}
+
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.lvcard{
+  border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff;
+  transition:.15s;position:relative;
+}
+.lvcard:hover{border-color:var(--sky);transform:translateY(-2px)}
+.lvcard.on{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+.lvcard.on.l1{background:#e6fbf7}.lvcard.on.l2{background:#e8f4fe}
+.lvcard.on.l3{background:#f0ecff}.lvcard.on.l4{background:#ffeef1}
+.lvcard .nm{font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:17px}
+.lvcard .mo{font-size:14px;color:var(--ink-soft);font-weight:500}
+.lvcard .lump{font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:19px;margin-top:4px}
+.lvcard input{position:absolute;opacity:0;pointer-events:none}
+
+.field{margin:14px 0}
+.field label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+.field .hint{font-weight:400;color:var(--ink-soft);font-size:13.5px}
+.inp{
+  width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;
+  font-family:inherit;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink);
+}
+.inp:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 4px rgba(46,155,240,.18)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.seg button{
+  border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:14.5px;color:var(--ink-soft);
+}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.out{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  background:#f4fbff;border:2px solid var(--line);border-radius:12px;padding:11px 15px;margin-top:10px;
+}
+.out .k{font-weight:600;font-size:15px}
+.out .v{font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;color:var(--sky)}
+.out.hero{background:linear-gradient(120deg,#fff4d6,#ffe8ec);border-color:var(--ink)}
+.out.hero .v{color:var(--ink);font-size:24px}
+.assetrow{display:grid;grid-template-columns:1fr 150px 150px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.assetrow .anm{font-weight:600;font-size:15px}
+.assetrow .anm small{display:block;font-weight:400;color:var(--ink-soft);font-size:13px}
+.assetrow .res{text-align:right;font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.assethead{display:grid;grid-template-columns:1fr 150px 150px;gap:10px;font-size:13.5px;font-weight:700;color:var(--ink-soft);padding-bottom:6px;border-bottom:2px solid var(--line)}
+.assethead span:nth-child(2),.assethead span:nth-child(3){text-align:right}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding:12px 16px;background:var(--ink);color:#fff;border-radius:12px}
+.total .v{font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;color:#7ef2c8}
+.verdict{margin-top:14px;padding:16px 18px;border-radius:14px;border:2px solid var(--ink);font-weight:600}
+.verdict.short{background:#fff2f4}
+.verdict.done{background:#eafff4}
+.verdict .big{font-family:'Bai Jamjuree',sans-serif;font-size:30px;font-weight:700;display:block;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;background:var(--lime);color:var(--ink);font-weight:700;padding:2px 10px;border-radius:999px;font-size:13px}
+
+footer{margin-top:46px;background:var(--ink);color:#fff;padding:34px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer h4{margin:0 0 8px;font-size:18px;color:var(--mango)}
+footer p{margin:0;font-size:14.5px;opacity:.85;max-width:46ch}
+footer .cr{font-family:'Bai Jamjuree',sans-serif;font-weight:700;font-size:20px;color:#fff}
+
+@media (max-width:900px){
+  .herogrid{grid-template-columns:1fr}
+  .plangrid{grid-template-columns:1fr}
+  .rail{position:static}
+  .assetrow,.assethead{grid-template-columns:1fr 1fr;gap:8px}
+  .assetrow .anm,.assethead span:first-child{grid-column:1 / -1}
+  .navpills{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  .topbar,.actions,.navpills{display:none}
+  body{background:#fff}
+  .sheet,.summary{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Happy Life Planner</div>
+    <nav class="navpills">
+      <a href="#book">เนื้อหาต้นฉบับ</a>
+      <a href="#tables">ตารางอ้างอิง</a>
+      <a href="#plan">ระบบวางแผน</a>
+      <a href="#ref">แหล่งอ้างอิง</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Workshop Workbook</span>
+    <h1>Happy Life Planner<br><em>Retirement Workshop</em></h1>
+    <p class="thai-sub">เงินพร้อม เกษียณมั่นใจ (Workshop Workbook)</p>
+    <div class="herogrid">
+      <div class="obj">
+        <h3>วัตถุประสงค์</h3>
+        <ul>
+          <li>กำหนดภาพชีวิตหลังเกษียณ</li>
+          <li>ประเมินเป้าหมายเงินเกษียณ</li>
+          <li>ประเมินสินทรัพย์ที่มี</li>
+          <li>หา Retirement Gap</li>
+          <li>วางแผนการออมและการลงทุน</li>
+        </ul>
+        <div class="qrnote">
+          <b>หมายเหตุเรื่อง QR Code:</b> ไฟล์ต้นฉบับมี QR Code LINE อยู่มุมขวาบนของหน้าแรก
+          หากต้องการให้ผู้เข้าอบรมสแกนได้จากหน้าเว็บนี้ กรุณาส่งไฟล์ภาพ QR หรือลิงก์ LINE OA มาให้ แล้วจะฝังลงไปให้ครับ
+        </div>
+      </div>
+      <div class="speaker">
+        <div class="lbl">วิทยากร</div>
+        <div class="nm">คุณยุทธการ เบ็ญชา</div>
+        <div class="role">นักวางแผนการเงิน CFP</div>
+        <span class="cfp">CFP®</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================== ส่วนที่ 1 : เนื้อหาต้นฉบับ ================== -->
+<section class="sec" id="book">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="secnum">ส่วนที่ 1</span>
+      <h2>เนื้อหาต้นฉบับจากไฟล์ Workbook</h2>
+    </div>
+    <p class="seclead">ทุกข้อความและทุกตัวเลขในส่วนนี้คัดลอกมาจากไฟล์ต้นฉบับแบบครบถ้วน ใช้อ่านประกอบระหว่างทำ Workshop ได้ทันที ช่องว่างที่เป็นแถบประคือช่องที่ต้องกรอกเองในเล่มกระดาษ (ในเว็บนี้ให้ไปกรอกที่ “ส่วนที่ 2 ระบบวางแผน”)</p>
+
+    <!-- STEP 1 -->
+    <article class="sheet s1">
+      <div class="head"><span class="tag">STEP 1</span><h3>เลือกเป้าหมายการใช้ชีวิตหลังเกษียณ</h3></div>
+      <div class="body">
+        <div class="tw">
+          <table>
+            <thead><tr>
+              <th>Level</th><th>แนวคิด</th>
+              <th class="num">ค่าใช้จ่าย/เดือน<br>(มูลค่าเงินปี 2568)</th>
+              <th class="num">เงินก้อน ณ วันเกษียณ<br>(มูลค่าเงินปี 2568)</th>
+            </tr></thead>
+            <tbody>
+              <tr><td><span class="lv lv1">Level 1</span></td><td>Foundation</td><td class="num">26,665 บาท</td><td class="num">6.34 ล้านบาท</td></tr>
+              <tr><td><span class="lv lv2">Level 2</span></td><td>Comfortable</td><td class="num">37,014 บาท</td><td class="num">8.80 ล้านบาท</td></tr>
+              <tr><td><span class="lv lv3">Level 3</span></td><td>Premium</td><td class="num">59,412 บาท</td><td class="num">14.13 ล้านบาท</td></tr>
+              <tr><td><span class="lv lv4">Level 4</span></td><td>Personal Goal</td><td class="num">กำหนดเอง</td><td class="num">คำนวณเฉพาะบุคคล</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 2 -->
+    <article class="sheet s2">
+      <div class="head"><span class="tag">STEP 2</span><h3>ปรับเป้าหมายด้วยเงินเฟ้อ</h3></div>
+      <div class="body">
+        <p class="sub">เปิด 'ตารางเทียบเป้าหมายเกษียณหลังปรับเงินเฟ้อ'</p>
+        <ol style="margin:0 0 16px;padding-left:22px">
+          <li>ดูจำนวนปีที่เหลือถึงเกษียณ</li>
+          <li>อ่านค่าใช้จ่ายต่อเดือนและเงินก้อนหลังปรับเงินเฟ้อ</li>
+          <li>บันทึกผลลัพธ์ด้านล่าง</li>
+        </ol>
+        <div class="tw">
+          <table>
+            <tbody>
+              <tr><td style="width:52%">จำนวนปีที่เหลือถึงเกษียณ</td><td><div class="blank"></div></td></tr>
+              <tr><td>ค่าใช้จ่ายหลังเกษียณ/เดือน</td><td><div class="blank"></div></td></tr>
+              <tr><td>เงินก้อนที่ควรมี ณ วันเกษียณ (A)</td><td><div class="blank"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 3 -->
+    <article class="sheet s3">
+      <div class="head"><span class="tag">STEP 3</span><h3>ประเมินสินทรัพย์เพื่อเกษียณ</h3></div>
+      <div class="body">
+        <div class="tw">
+          <table>
+            <thead><tr><th style="width:52%">รายการ</th><th>มูลค่า ณ วันเกษียณอายุ (บาท)</th></tr></thead>
+            <tbody>
+              <tr><td>PVD / กบข.</td><td><div class="blank"></div></td></tr>
+              <tr><td>RMF / Thai ESG</td><td><div class="blank"></div></td></tr>
+              <tr><td>เงินออมและการลงทุน</td><td><div class="blank"></div></td></tr>
+              <tr><td>เงินก้อนปัจจุบันที่เก็บไว้เกษียณ</td><td><div class="blank"></div></td></tr>
+              <tr><td>สินทรัพย์อื่นที่เก็บไว้เกษียณ</td><td><div class="blank"></div></td></tr>
+              <tr><td><b>รวมสินทรัพย์ (B)</b></td><td><div class="blank"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 4 -->
+    <article class="sheet s4">
+      <div class="head"><span class="tag">STEP 4</span><h3>Retirement Gap</h3></div>
+      <div class="body">
+        <div class="tw">
+          <table>
+            <tbody>
+              <tr><td style="width:52%">เป้าหมายเงินเกษียณ (A)</td><td><div class="blank"></div></td></tr>
+              <tr><td>สินทรัพย์ที่มี (B)</td><td><div class="blank"></div></td></tr>
+              <tr><td><b>Retirement Gap (A)-(B)</b></td><td><div class="blank"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 5 -->
+    <article class="sheet s5">
+      <div class="head"><span class="tag">STEP 5</span><h3>แผนการออมเพื่อปิด Gap</h3></div>
+      <div class="body">
+        <p class="sub">ใช้ 'Retirement Gap Saving Table' เพื่อค้นหาจำนวนเงินที่ควรออมต่อเดือน</p>
+        <div class="tw">
+          <table>
+            <tbody>
+              <tr><td style="width:52%">ต้องออม/ลงทุนต่อเดือน</td><td><div class="blank"></div></td></tr>
+              <tr><td>ต้องออม/ลงทุนต่อปี</td><td><div class="blank"></div></td></tr>
+              <tr><td>วันที่เริ่มดำเนินการ</td><td><div class="blank"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+          <h4>หมายเหตุ</h4>
+          <ul>
+            <li>ตัวเลข Level 1–3 เป็นมูลค่าเงินปี 2568 ใช้เพื่อการวางแผนเบื้องต้น</li>
+            <li>ให้ใช้ตาราง Inflation เพื่อปรับเป็นมูลค่า ณ ปีที่เกษียณจริง</li>
+            <li>Workshop นี้ยังไม่รวมสิทธิประโยชน์จากประกันสังคม เนื่องจากแต่ละบุคคลมีข้อมูลแตกต่างกัน สามารถนำมาคำนวณเพิ่มเติมในการวางแผนรายบุคคลได้</li>
+            <li>แนะนำให้ปรึกษานักวางแผนการเงินเพื่อออกแบบแผนที่เหมาะสมกับแต่ละบุคคล</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================== ตารางอ้างอิง ================== -->
+<section class="sec" id="tables">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="secnum">ตารางอ้างอิง</span>
+      <h2>ตารางทั้งหมดจากไฟล์ต้นฉบับ</h2>
+    </div>
+    <p class="seclead">เลื่อนซ้าย–ขวาบนมือถือเพื่อดูตารางเต็ม ทุกตัวเลขตรงกับไฟล์ต้นฉบับ</p>
+
+    <!-- inflation -->
+    <article class="sheet s2">
+      <div class="head"><span class="tag">ตาราง 1</span><h3>ตารางเทียบเป้าหมายเกษียณหลังปรับเงินเฟ้อ</h3></div>
+      <div class="body">
+        <p class="sub">ข้อมูลฐานปี 2568 | เงินเฟ้อ 2% ต่อปี | ใช้เทียบตามจำนวนปีที่เหลือถึงเกษียณ</p>
+        <div class="tw">
+          <table style="min-width:760px">
+            <thead><tr>
+              <th class="num">เกษียณอีก (ปี)</th><th class="num">ตัวคูณเงินเฟ้อ</th>
+              <th class="num">Level 1<br>ค่าใช้จ่าย/เดือน (บาท)</th><th class="num">Level 1<br>เงินก้อน (ลบ.)</th>
+              <th class="num">Level 2<br>ค่าใช้จ่าย/เดือน (บาท)</th><th class="num">Level 2<br>เงินก้อน (ลบ.)</th>
+              <th class="num">Level 3<br>ค่าใช้จ่าย/เดือน (บาท)</th><th class="num">Level 3<br>เงินก้อน (ลบ.)</th>
+            </tr></thead>
+            <tbody>
+              <tr><td class="num">0</td><td class="num">1.000</td><td class="num">26,665</td><td class="num">6.34</td><td class="num">37,014</td><td class="num">8.80</td><td class="num">59,412</td><td class="num">14.13</td></tr>
+              <tr><td class="num">5</td><td class="num">1.104</td><td class="num">29,440</td><td class="num">7.00</td><td class="num">40,866</td><td class="num">9.72</td><td class="num">65,596</td><td class="num">15.60</td></tr>
+              <tr><td class="num">10</td><td class="num">1.219</td><td class="num">32,504</td><td class="num">7.73</td><td class="num">45,120</td><td class="num">10.73</td><td class="num">72,423</td><td class="num">17.22</td></tr>
+              <tr><td class="num">15</td><td class="num">1.346</td><td class="num">35,888</td><td class="num">8.53</td><td class="num">49,816</td><td class="num">11.84</td><td class="num">79,961</td><td class="num">19.02</td></tr>
+              <tr><td class="num">20</td><td class="num">1.486</td><td class="num">39,623</td><td class="num">9.42</td><td class="num">55,001</td><td class="num">13.08</td><td class="num">88,283</td><td class="num">21.00</td></tr>
+              <tr><td class="num">25</td><td class="num">1.641</td><td class="num">43,747</td><td class="num">10.40</td><td class="num">60,725</td><td class="num">14.44</td><td class="num">97,472</td><td class="num">23.18</td></tr>
+              <tr><td class="num">30</td><td class="num">1.811</td><td class="num">48,300</td><td class="num">11.48</td><td class="num">67,046</td><td class="num">15.94</td><td class="num">107,617</td><td class="num">25.59</td></tr>
+              <tr><td class="num">35</td><td class="num">2.000</td><td class="num">53,327</td><td class="num">12.68</td><td class="num">74,024</td><td class="num">17.60</td><td class="num">118,817</td><td class="num">28.26</td></tr>
+              <tr><td class="num">40</td><td class="num">2.208</td><td class="num">58,877</td><td class="num">14.00</td><td class="num">81,728</td><td class="num">19.43</td><td class="num">131,184</td><td class="num">31.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sub" style="margin-top:22px">ตารางเทียบตามอายุปัจจุบัน (สมมติเกษียณอายุ 60 ปี)</p>
+        <div class="tw">
+          <table>
+            <thead><tr><th class="num">อายุปัจจุบัน</th><th class="num">เหลือถึงเกษียณ</th><th class="num">Level 1 เงินก้อน (ลบ.)</th><th class="num">Level 2 เงินก้อน (ลบ.)</th><th class="num">Level 3 เงินก้อน (ลบ.)</th></tr></thead>
+            <tbody>
+              <tr><td class="num">20</td><td class="num">40</td><td class="num">14.00</td><td class="num">19.43</td><td class="num">31.20</td></tr>
+              <tr><td class="num">25</td><td class="num">35</td><td class="num">12.68</td><td class="num">17.60</td><td class="num">28.26</td></tr>
+              <tr><td class="num">30</td><td class="num">30</td><td class="num">11.48</td><td class="num">15.94</td><td class="num">25.59</td></tr>
+              <tr><td class="num">35</td><td class="num">25</td><td class="num">10.40</td><td class="num">14.44</td><td class="num">23.18</td></tr>
+              <tr><td class="num">40</td><td class="num">20</td><td class="num">9.42</td><td class="num">13.08</td><td class="num">21.00</td></tr>
+              <tr><td class="num">45</td><td class="num">15</td><td class="num">8.53</td><td class="num">11.84</td><td class="num">19.02</td></tr>
+              <tr><td class="num">50</td><td class="num">10</td><td class="num">7.73</td><td class="num">10.73</td><td class="num">17.22</td></tr>
+              <tr><td class="num">55</td><td class="num">5</td><td class="num">7.00</td><td class="num">9.72</td><td class="num">15.60</td></tr>
+              <tr><td class="num">60</td><td class="num">0</td><td class="num">6.34</td><td class="num">8.80</td><td class="num">14.13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="howto">
+          <h4>วิธีใช้ใน Workshop</h4>
+          <p style="margin:0">1) เลือก Lifestyle Level 1–3 → 2) ดูจำนวนปีที่เหลือถึงเกษียณ หรือดูตามอายุปัจจุบัน → 3) อ่านค่าใช้จ่ายต่อเดือนและเงินก้อนที่ควรมีหลังปรับเงินเฟ้อ</p>
+          <p style="margin:6px 0 0">Level 4 Personal Goal ให้ใช้ค่าใช้จ่ายเป้าหมายของตนเอง × ตัวคูณเงินเฟ้อ แล้วคำนวณเฉพาะบุคคล</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- assumptions -->
+    <article class="sheet s6">
+      <div class="head"><span class="tag">สมมติฐาน</span><h3>สมมติฐานตารางปรับเงินเฟ้อ</h3></div>
+      <div class="body">
+        <div class="tw">
+          <table>
+            <thead><tr><th>รายการ</th><th class="num">Level 1 Foundation</th><th class="num">Level 2 Comfortable</th><th class="num">Level 3 Premium</th></tr></thead>
+            <tbody>
+              <tr><td>ค่าใช้จ่ายต่อเดือนฐานปี 2568 (บาท)</td><td class="num">26,665</td><td class="num">37,014</td><td class="num">59,412</td></tr>
+              <tr><td>เงินก้อนฐานปี 2568 (ล้านบาท)</td><td class="num">6.34</td><td class="num">8.80</td><td class="num">14.13</td></tr>
+              <tr><td>แหล่งข้อมูลฐาน</td><td class="num">กบข. ปี 2568 (P50)</td><td class="num">กบข. ปี 2568 (P75)</td><td class="num">กบข. ปี 2568 (P90)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tw" style="margin-top:16px">
+          <table style="min-width:auto">
+            <thead><tr><th>สมมติฐาน</th><th>ค่า</th></tr></thead>
+            <tbody>
+              <tr><td>อัตราเงินเฟ้อต่อปี</td><td>2.0%</td></tr>
+              <tr><td>อายุเกษียณ</td><td>60</td></tr>
+              <tr><td>ปีฐานข้อมูล</td><td>2568</td></tr>
+              <tr><td>ช่วงปีที่ใช้ในตาราง</td><td>0–40 ปี (ทุก 5 ปี)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn">
+          <h4>หมายเหตุสำคัญ</h4>
+          <p style="margin:0">ตัวเลขในตารางหลักเป็นการปรับมูลค่าฐานปี 2568 ด้วยเงินเฟ้อ 2% ต่อปี เพื่อใช้เป็นเครื่องมือเปรียบเทียบเบื้องต้นใน Workshop เท่านั้น ตัวเลขจริงของแต่ละบุคคลอาจแตกต่างตามอายุเกษียณ อายุขัย ผลตอบแทนหลังเกษียณ ค่าใช้จ่ายสุขภาพ และรูปแบบชีวิตที่ต้องการ</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- investment table -->
+    <article class="sheet s3">
+      <div class="head"><span class="tag">ตาราง 2</span><h3>Retirement Investment Table</h3></div>
+      <div class="body">
+        <p class="sub">ประมาณการมูลค่าเงินลงทุนสำหรับ RMF / Thai ESG / DCA (สมมติผลตอบแทนเฉลี่ย 6% ต่อปี)</p>
+        <div class="tw">
+          <table style="min-width:700px">
+            <thead><tr><th class="num">ลงทุน/เดือน</th><th class="num">10 ปี</th><th class="num">15 ปี</th><th class="num">20 ปี</th><th class="num">25 ปี</th><th class="num">30 ปี</th><th class="num">35 ปี</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1,000</td><td class="num">162,473</td><td class="num">286,912</td><td class="num">453,439</td><td class="num">676,289</td><td class="num">974,513</td><td class="num">1,373,604</td></tr>
+              <tr><td class="num">2,000</td><td class="num">324,947</td><td class="num">573,824</td><td class="num">906,877</td><td class="num">1,352,578</td><td class="num">1,949,026</td><td class="num">2,747,208</td></tr>
+              <tr><td class="num">3,000</td><td class="num">487,420</td><td class="num">860,736</td><td class="num">1,360,316</td><td class="num">2,028,867</td><td class="num">2,923,539</td><td class="num">4,120,812</td></tr>
+              <tr><td class="num">5,000</td><td class="num">812,367</td><td class="num">1,434,560</td><td class="num">2,267,193</td><td class="num">3,381,445</td><td class="num">4,872,565</td><td class="num">6,868,020</td></tr>
+              <tr><td class="num">7,500</td><td class="num">1,218,551</td><td class="num">2,151,839</td><td class="num">3,400,790</td><td class="num">5,072,167</td><td class="num">7,308,847</td><td class="num">10,302,030</td></tr>
+              <tr><td class="num">10,000</td><td class="num">1,624,734</td><td class="num">2,869,119</td><td class="num">4,534,386</td><td class="num">6,762,890</td><td class="num">9,745,130</td><td class="num">13,736,040</td></tr>
+              <tr><td class="num">15,000</td><td class="num">2,437,102</td><td class="num">4,303,679</td><td class="num">6,801,579</td><td class="num">10,144,334</td><td class="num">14,617,695</td><td class="num">20,604,060</td></tr>
+              <tr><td class="num">20,000</td><td class="num">3,249,469</td><td class="num">5,738,238</td><td class="num">9,068,773</td><td class="num">13,525,779</td><td class="num">19,490,259</td><td class="num">27,472,079</td></tr>
+              <tr><td class="num">25,000</td><td class="num">4,061,836</td><td class="num">7,172,798</td><td class="num">11,335,966</td><td class="num">16,907,224</td><td class="num">24,362,824</td><td class="num">34,340,099</td></tr>
+              <tr><td class="num">30,000</td><td class="num">4,874,203</td><td class="num">8,607,357</td><td class="num">13,603,159</td><td class="num">20,288,669</td><td class="num">29,235,389</td><td class="num">41,208,119</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="howto">
+          <h4>วิธีใช้</h4>
+          <ol><li>เลือกจำนวนเงินลงทุนต่อเดือน</li><li>เลือกจำนวนปีที่เหลือถึงเกษียณ</li><li>อ่านมูลค่าเงินลงทุนโดยประมาณ</li></ol>
+        </div>
+        <div class="note">
+          <h4>หมายเหตุ</h4>
+          <p style="margin:0">ใช้เพื่อการวางแผนเบื้องต้น ผลตอบแทนจริงอาจสูงหรือต่ำกว่าสมมติฐาน 6% ต่อปี</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- PVD -->
+    <article class="sheet s4">
+      <div class="head"><span class="tag">ตาราง 3</span><h3>ตารางประมาณการมูลค่า PVD ณ วันเกษียณ</h3></div>
+      <div class="body">
+        <p class="sub">ใช้เทียบตารางได้ทันที: มูลค่า PVD ปัจจุบันเมื่อเติบโตต่อ + มูลค่าเงินสะสม/สมทบใหม่ในอนาคต</p>
+
+        <p class="sub" style="margin-top:14px">ตาราง A — ยอด PVD ที่มีอยู่วันนี้ จะโตเป็นเท่าไร ณ วันเกษียณ</p>
+        <div class="tw">
+          <table style="min-width:780px">
+            <thead><tr><th class="num">ยอด PVD ปัจจุบัน (บาท)</th><th class="num">5 ปี</th><th class="num">10 ปี</th><th class="num">15 ปี</th><th class="num">20 ปี</th><th class="num">25 ปี</th><th class="num">30 ปี</th><th class="num">35 ปี</th></tr></thead>
+            <tbody>
+              <tr><td class="num">100,000</td><td class="num">127,628</td><td class="num">162,889</td><td class="num">207,893</td><td class="num">265,330</td><td class="num">338,635</td><td class="num">432,194</td><td class="num">551,602</td></tr>
+              <tr><td class="num">250,000</td><td class="num">319,070</td><td class="num">407,224</td><td class="num">519,732</td><td class="num">663,324</td><td class="num">846,589</td><td class="num">1,080,486</td><td class="num">1,379,004</td></tr>
+              <tr><td class="num">500,000</td><td class="num">638,141</td><td class="num">814,447</td><td class="num">1,039,464</td><td class="num">1,326,649</td><td class="num">1,693,177</td><td class="num">2,160,971</td><td class="num">2,758,008</td></tr>
+              <tr><td class="num">750,000</td><td class="num">957,211</td><td class="num">1,221,671</td><td class="num">1,559,196</td><td class="num">1,989,973</td><td class="num">2,539,766</td><td class="num">3,241,457</td><td class="num">4,137,012</td></tr>
+              <tr><td class="num">1,000,000</td><td class="num">1,276,282</td><td class="num">1,628,895</td><td class="num">2,078,928</td><td class="num">2,653,298</td><td class="num">3,386,355</td><td class="num">4,321,942</td><td class="num">5,516,015</td></tr>
+              <tr><td class="num">1,500,000</td><td class="num">1,914,422</td><td class="num">2,443,342</td><td class="num">3,118,392</td><td class="num">3,979,947</td><td class="num">5,079,532</td><td class="num">6,482,914</td><td class="num">8,274,023</td></tr>
+              <tr><td class="num">2,000,000</td><td class="num">2,552,563</td><td class="num">3,257,789</td><td class="num">4,157,856</td><td class="num">5,306,595</td><td class="num">6,772,710</td><td class="num">8,643,885</td><td class="num">11,032,031</td></tr>
+              <tr><td class="num">3,000,000</td><td class="num">3,828,845</td><td class="num">4,886,684</td><td class="num">6,236,785</td><td class="num">7,959,893</td><td class="num">10,159,065</td><td class="num">12,965,827</td><td class="num">16,548,046</td></tr>
+              <tr><td class="num">5,000,000</td><td class="num">6,381,408</td><td class="num">8,144,473</td><td class="num">10,394,641</td><td class="num">13,266,489</td><td class="num">16,931,775</td><td class="num">21,609,712</td><td class="num">27,580,077</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="sub" style="margin-top:22px">ตาราง B — เงินสะสม + เงินสมทบรวมต่อเดือน จะโตเป็นเท่าไร ณ วันเกษียณ</p>
+        <div class="tw">
+          <table style="min-width:820px">
+            <thead><tr><th class="num">ส่งเข้ากองทุนรวม/เดือน (บาท)</th><th class="num">5 ปี</th><th class="num">10 ปี</th><th class="num">15 ปี</th><th class="num">20 ปี</th><th class="num">25 ปี</th><th class="num">30 ปี</th><th class="num">35 ปี</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1,000</td><td class="num">67,814</td><td class="num">154,363</td><td class="num">264,825</td><td class="num">405,804</td><td class="num">585,735</td><td class="num">815,376</td><td class="num">1,108,463</td></tr>
+              <tr><td class="num">2,000</td><td class="num">135,627</td><td class="num">308,726</td><td class="num">529,649</td><td class="num">811,609</td><td class="num">1,171,469</td><td class="num">1,630,752</td><td class="num">2,216,926</td></tr>
+              <tr><td class="num">3,000</td><td class="num">203,441</td><td class="num">463,089</td><td class="num">794,474</td><td class="num">1,217,413</td><td class="num">1,757,204</td><td class="num">2,446,128</td><td class="num">3,325,389</td></tr>
+              <tr><td class="num">4,000</td><td class="num">271,255</td><td class="num">617,453</td><td class="num">1,059,298</td><td class="num">1,623,218</td><td class="num">2,342,938</td><td class="num">3,261,504</td><td class="num">4,433,852</td></tr>
+              <tr><td class="num">5,000</td><td class="num">339,069</td><td class="num">771,816</td><td class="num">1,324,123</td><td class="num">2,029,022</td><td class="num">2,928,673</td><td class="num">4,076,880</td><td class="num">5,542,315</td></tr>
+              <tr><td class="num">6,000</td><td class="num">406,882</td><td class="num">926,179</td><td class="num">1,588,948</td><td class="num">2,434,827</td><td class="num">3,514,407</td><td class="num">4,892,255</td><td class="num">6,650,778</td></tr>
+              <tr><td class="num">8,000</td><td class="num">542,510</td><td class="num">1,234,905</td><td class="num">2,118,597</td><td class="num">3,246,436</td><td class="num">4,685,876</td><td class="num">6,523,007</td><td class="num">8,867,704</td></tr>
+              <tr><td class="num">10,000</td><td class="num">678,137</td><td class="num">1,543,632</td><td class="num">2,648,246</td><td class="num">4,058,045</td><td class="num">5,857,345</td><td class="num">8,153,759</td><td class="num">11,084,630</td></tr>
+              <tr><td class="num">12,000</td><td class="num">813,765</td><td class="num">1,852,358</td><td class="num">3,177,895</td><td class="num">4,869,654</td><td class="num">7,028,814</td><td class="num">9,784,511</td><td class="num">13,301,556</td></tr>
+              <tr><td class="num">15,000</td><td class="num">1,017,206</td><td class="num">2,315,447</td><td class="num">3,972,369</td><td class="num">6,087,067</td><td class="num">8,786,018</td><td class="num">12,230,639</td><td class="num">16,626,945</td></tr>
+              <tr><td class="num">20,000</td><td class="num">1,356,275</td><td class="num">3,087,263</td><td class="num">5,296,492</td><td class="num">8,116,090</td><td class="num">11,714,690</td><td class="num">16,307,518</td><td class="num">22,169,259</td></tr>
+              <tr><td class="num">25,000</td><td class="num">1,695,343</td><td class="num">3,859,079</td><td class="num">6,620,615</td><td class="num">10,145,112</td><td class="num">14,643,363</td><td class="num">20,384,398</td><td class="num">27,711,574</td></tr>
+              <tr><td class="num">30,000</td><td class="num">2,034,412</td><td class="num">4,630,895</td><td class="num">7,944,738</td><td class="num">12,174,135</td><td class="num">17,572,036</td><td class="num">24,461,277</td><td class="num">33,253,889</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="howto">
+          <h4>วิธีใช้ใน Workshop (ไม่ต้องกรอกข้อมูลในไฟล์)</h4>
+          <p style="margin:0">1) ดูยอด PVD ปัจจุบัน แล้วเทียบ “ตาราง A” ตามจำนวนปีที่เหลือถึงเกษียณ</p>
+          <p style="margin:4px 0 0">2) รวมเงินสะสมของตนเอง + เงินสมทบนายจ้างต่อเดือน แล้วเทียบ “ตาราง B”</p>
+          <p style="margin:4px 0 0">3) นำตัวเลขจากตาราง A + ตาราง B = มูลค่า PVD โดยประมาณ ณ วันเกษียณ</p>
+          <p style="margin:8px 0 0"><b>ตัวอย่าง:</b> PVD ปัจจุบัน 500,000 บาท เหลือ 20 ปี และส่งรวม 5,000 บาท/เดือน → เทียบ 2 ตารางแล้วนำมาบวกกัน</p>
+        </div>
+
+        <p class="sub" style="margin-top:22px">สมมติฐาน วิธีตีความ และข้อจำกัด</p>
+        <div class="tw">
+          <table style="min-width:auto">
+            <thead><tr><th>รายการ</th><th>รายละเอียด</th></tr></thead>
+            <tbody>
+              <tr><td>ผลตอบแทนเฉลี่ยที่ใช้</td><td>5% ต่อปี (สมมติฐานกลางเพื่อใช้สาธิตใน Workshop)</td></tr>
+              <tr><td>การทบต้นยอดเดิม</td><td>ทบต้นรายปี</td></tr>
+              <tr><td>การทบต้นเงินส่งใหม่</td><td>คำนวณเสมือนส่งปลายเดือน และแปลง 5% ต่อปีเป็นอัตรารายเดือน</td></tr>
+              <tr><td>การเพิ่มเงินเดือน</td><td>ไม่รวม</td></tr>
+              <tr><td>การเพิ่มอัตราเงินสะสม/สมทบ</td><td>ไม่รวม</td></tr>
+              <tr><td>ค่าธรรมเนียม/ภาษี</td><td>ไม่รวม</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn">
+          <h4>ข้อควรแจ้งผู้เข้าร่วม</h4>
+          <p style="margin:0">ตัวเลขเป็นเพียงค่าประมาณเพื่อการเรียนรู้ ไม่ใช่การรับประกันผลตอบแทนจริง มูลค่า PVD ณ วันเกษียณขึ้นอยู่กับนโยบายการลงทุน ผลตอบแทนจริง ระยะเวลา อัตราเงินสะสม เงินสมทบนายจ้าง การปรับเงินเดือน ค่าธรรมเนียม และการเปลี่ยนแปลงการจ้างงานของแต่ละคน</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- lump growth -->
+    <article class="sheet s1">
+      <div class="head"><span class="tag">ตาราง 4</span><h3>ตารางเงินก้อนปัจจุบันจะเติบโตเป็นเท่าไร ณ วันเกษียณ</h3></div>
+      <div class="body">
+        <p class="sub">สมมติฐาน: ผลตอบแทนเฉลี่ย 6% ต่อปี (ใช้เพื่อการวางแผนเบื้องต้น)</p>
+        <div class="tw">
+          <table style="min-width:780px">
+            <thead><tr><th class="num">เงินก้อนปัจจุบัน (บาท)</th><th class="num">5 ปี</th><th class="num">10 ปี</th><th class="num">15 ปี</th><th class="num">20 ปี</th><th class="num">25 ปี</th><th class="num">30 ปี</th><th class="num">35 ปี</th></tr></thead>
+            <tbody>
+              <tr><td class="num">100,000</td><td class="num">133,823</td><td class="num">179,085</td><td class="num">239,656</td><td class="num">320,714</td><td class="num">429,187</td><td class="num">574,349</td><td class="num">768,609</td></tr>
+              <tr><td class="num">250,000</td><td class="num">334,556</td><td class="num">447,712</td><td class="num">599,140</td><td class="num">801,784</td><td class="num">1,072,968</td><td class="num">1,435,873</td><td class="num">1,921,522</td></tr>
+              <tr><td class="num">500,000</td><td class="num">669,113</td><td class="num">895,424</td><td class="num">1,198,279</td><td class="num">1,603,568</td><td class="num">2,145,935</td><td class="num">2,871,746</td><td class="num">3,843,043</td></tr>
+              <tr><td class="num">750,000</td><td class="num">1,003,669</td><td class="num">1,343,136</td><td class="num">1,797,419</td><td class="num">2,405,352</td><td class="num">3,218,903</td><td class="num">4,307,618</td><td class="num">5,764,565</td></tr>
+              <tr><td class="num">1,000,000</td><td class="num">1,338,226</td><td class="num">1,790,848</td><td class="num">2,396,558</td><td class="num">3,207,135</td><td class="num">4,291,871</td><td class="num">5,743,491</td><td class="num">7,686,087</td></tr>
+              <tr><td class="num">1,500,000</td><td class="num">2,007,338</td><td class="num">2,686,272</td><td class="num">3,594,837</td><td class="num">4,810,703</td><td class="num">6,437,806</td><td class="num">8,615,237</td><td class="num">11,529,130</td></tr>
+              <tr><td class="num">2,000,000</td><td class="num">2,676,451</td><td class="num">3,581,695</td><td class="num">4,793,116</td><td class="num">6,414,271</td><td class="num">8,583,741</td><td class="num">11,486,982</td><td class="num">15,372,174</td></tr>
+              <tr><td class="num">3,000,000</td><td class="num">4,014,677</td><td class="num">5,372,543</td><td class="num">7,189,675</td><td class="num">9,621,406</td><td class="num">12,875,612</td><td class="num">17,230,474</td><td class="num">23,058,260</td></tr>
+              <tr><td class="num">5,000,000</td><td class="num">6,691,128</td><td class="num">8,954,238</td><td class="num">11,982,791</td><td class="num">16,035,677</td><td class="num">21,459,354</td><td class="num">28,717,456</td><td class="num">38,430,434</td></tr>
+              <tr><td class="num">10,000,000</td><td class="num">13,382,256</td><td class="num">17,908,477</td><td class="num">23,965,582</td><td class="num">32,071,355</td><td class="num">42,918,707</td><td class="num">57,434,912</td><td class="num">76,860,868</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="howto">
+          <h4>วิธีใช้</h4>
+          <ol><li>เลือกจำนวนเงินก้อนที่มีอยู่ในปัจจุบัน</li><li>เลือกจำนวนปีที่เหลือถึงเกษียณ</li><li>อ่านมูลค่าเงินก้อนโดยประมาณ ณ วันเกษียณ</li></ol>
+        </div>
+        <div class="note">
+          <h4>หมายเหตุ</h4>
+          <p style="margin:0">เหมาะสำหรับเงินฝาก กองทุน หุ้น เงินชดเชย โบนัส หรือสินทรัพย์ที่คาดว่าจะเติบโตในระยะยาว</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- gap saving -->
+    <article class="sheet s5">
+      <div class="head"><span class="tag">ตาราง 5</span><h3>Retirement Gap Saving Table</h3></div>
+      <div class="body">
+        <p class="sub">ตารางประมาณการเงินออม/ลงทุนที่ต้องออม เพื่อปิด Retirement Gap (สมมติผลตอบแทน 6% ต่อปี)</p>
+        <div class="tw">
+          <table style="min-width:700px">
+            <thead><tr><th class="num">Retirement Gap (บาท)</th><th class="num">5 ปี</th><th class="num">10 ปี</th><th class="num">15 ปี</th><th class="num">20 ปี</th><th class="num">25 ปี</th><th class="num">30 ปี</th></tr></thead>
+            <tbody>
+              <tr><td class="num">500,000</td><td class="num">7,196</td><td class="num">3,077</td><td class="num">1,743</td><td class="num">1,103</td><td class="num">739</td><td class="num">513</td></tr>
+              <tr><td class="num">1,000,000</td><td class="num">14,391</td><td class="num">6,155</td><td class="num">3,485</td><td class="num">2,205</td><td class="num">1,479</td><td class="num">1,026</td></tr>
+              <tr><td class="num">2,000,000</td><td class="num">28,783</td><td class="num">12,310</td><td class="num">6,971</td><td class="num">4,411</td><td class="num">2,957</td><td class="num">2,052</td></tr>
+              <tr><td class="num">3,000,000</td><td class="num">43,174</td><td class="num">18,465</td><td class="num">10,456</td><td class="num">6,616</td><td class="num">4,436</td><td class="num">3,078</td></tr>
+              <tr><td class="num">5,000,000</td><td class="num">71,957</td><td class="num">30,774</td><td class="num">17,427</td><td class="num">11,027</td><td class="num">7,393</td><td class="num">5,131</td></tr>
+              <tr><td class="num">7,000,000</td><td class="num">100,740</td><td class="num">43,084</td><td class="num">24,398</td><td class="num">15,438</td><td class="num">10,351</td><td class="num">7,183</td></tr>
+              <tr><td class="num">10,000,000</td><td class="num">143,914</td><td class="num">61,549</td><td class="num">34,854</td><td class="num">22,054</td><td class="num">14,787</td><td class="num">10,262</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="howto">
+          <h4>วิธีใช้</h4>
+          <ol><li>ดู Retirement Gap จาก Worksheet</li><li>เลือกระยะเวลาที่เหลือถึงเกษียณ</li><li>อ่านจำนวนเงินที่ควรออม/ลงทุนต่อเดือน</li></ol>
+          <p style="margin:8px 0 0"><b>ต้องการต่อปี</b> — นำตัวเลขต่อเดือน × 12</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================== ส่วนที่ 2 : ระบบวางแผน ================== -->
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="secnum">ส่วนที่ 2</span>
+      <h2>ระบบช่วยวางแผนการเงิน</h2>
+    </div>
+    <p class="seclead">กรอกทีละขั้นตามลำดับ STEP 1 → 5 ระบบคำนวณให้ทันทีด้วยสูตรและสมมติฐานชุดเดียวกับตารางในไฟล์ต้นฉบับ (เงินเฟ้อ 2% · PVD 5% · การลงทุน 6%) ตัวเลขที่ได้จะตรงกับตารางอ้างอิงด้านบน</p>
+
+    <div class="plangrid">
+      <div>
+
+        <!-- STEP 1 -->
+        <article class="sheet s1">
+          <div class="head"><span class="tag">STEP 1</span><h3>เลือกเป้าหมายการใช้ชีวิตหลังเกษียณ</h3></div>
+          <div class="body">
+            <div class="levels" id="levels">
+              <label class="lvcard l1 on" data-lv="1"><input type="radio" name="lv" value="1" checked>
+                <div class="nm">Level 1 · Foundation</div>
+                <div class="mo">26,665 บาท/เดือน</div>
+                <div class="lump" style="color:var(--teal)">6.34 ล้านบาท</div>
+              </label>
+              <label class="lvcard l2" data-lv="2"><input type="radio" name="lv" value="2">
+                <div class="nm">Level 2 · Comfortable</div>
+                <div class="mo">37,014 บาท/เดือน</div>
+                <div class="lump" style="color:var(--sky)">8.80 ล้านบาท</div>
+              </label>
+              <label class="lvcard l3" data-lv="3"><input type="radio" name="lv" value="3">
+                <div class="nm">Level 3 · Premium</div>
+                <div class="mo">59,412 บาท/เดือน</div>
+                <div class="lump" style="color:var(--violet)">14.13 ล้านบาท</div>
+              </label>
+              <label class="lvcard l4" data-lv="4"><input type="radio" name="lv" value="4">
+                <div class="nm">Level 4 · Personal Goal</div>
+                <div class="mo">กำหนดค่าใช้จ่ายเอง</div>
+                <div class="lump" style="color:var(--coral)">คำนวณเฉพาะบุคคล</div>
+              </label>
+            </div>
+            <div class="field" id="ownWrap" style="display:none">
+              <label for="ownExp">ค่าใช้จ่ายต่อเดือนที่ต้องการหลังเกษียณ <span class="hint">(กรอกเป็นมูลค่าเงินปัจจุบัน ปี 2568 — ระบบจะปรับเงินเฟ้อให้เอง)</span></label>
+              <input class="inp" id="ownExp" type="number" min="0" step="500" placeholder="เช่น 45000">
+            </div>
+            <div class="out"><span class="k">ค่าใช้จ่าย/เดือน ฐานปี 2568</span><span class="v" id="o_baseMo">26,665 บาท</span></div>
+            <div class="out"><span class="k">เงินก้อนที่ต้องมี ฐานปี 2568</span><span class="v" id="o_baseLump">6,340,000 บาท</span></div>
+          </div>
+        </article>
+
+        <!-- STEP 2 -->
+        <article class="sheet s2">
+          <div class="head"><span class="tag">STEP 2</span><h3>ปรับเป้าหมายด้วยเงินเฟ้อ 2% ต่อปี</h3></div>
+          <div class="body">
+            <div class="seg" id="modeSeg">
+              <button type="button" class="on" data-mode="years">กรอกจำนวนปีที่เหลือ</button>
+              <button type="button" data-mode="age">กรอกอายุปัจจุบัน (เกษียณ 60)</button>
+            </div>
+            <div class="two">
+              <div class="field" id="fYears">
+                <label for="years">จำนวนปีที่เหลือถึงเกษียณ</label>
+                <input class="inp" id="years" type="number" min="0" max="45" step="1" value="20">
+              </div>
+              <div class="field" id="fAge" style="display:none">
+                <label for="age">อายุปัจจุบัน (ปี)</label>
+                <input class="inp" id="age" type="number" min="18" max="60" step="1" value="40">
+              </div>
+              <div class="field">
+                <label for="retAge">อายุที่ตั้งใจเกษียณ <span class="hint">(ค่ามาตรฐาน 60)</span></label>
+                <input class="inp" id="retAge" type="number" min="45" max="70" step="1" value="60">
+              </div>
+            </div>
+            <div class="out"><span class="k">ตัวคูณเงินเฟ้อ</span><span class="v" id="o_mult">1.486</span></div>
+            <div class="out"><span class="k">ค่าใช้จ่ายหลังเกษียณ/เดือน</span><span class="v" id="o_moAdj">39,623 บาท</span></div>
+            <div class="out hero"><span class="k">เงินก้อนที่ควรมี ณ วันเกษียณ (A)</span><span class="v" id="o_A">9,420,000 บาท</span></div>
+          </div>
+        </article>
+
+        <!-- STEP 3 -->
+        <article class="sheet s3">
+          <div class="head"><span class="tag">STEP 3</span><h3>ประเมินสินทรัพย์เพื่อเกษียณ</h3></div>
+          <div class="body">
+            <p class="sub">กรอกเฉพาะช่องที่มี ช่องที่ไม่มีให้ปล่อยว่างหรือใส่ 0 ระบบจะทบต้นให้ถึงวันเกษียณอัตโนมัติ</p>
+            <div class="assethead"><span>รายการ</span><span>ยอดปัจจุบัน (บาท)</span><span>ต่อเดือน (บาท)</span></div>
+
+            <div class="assetrow">
+              <div class="anm">PVD / กบข. <small>ผลตอบแทน 5% ต่อปี — เงินต่อเดือนคือเงินสะสมของเรา + เงินสมทบนายจ้าง</small></div>
+              <input class="inp" id="pvdNow" type="number" min="0" step="1000" placeholder="0">
+              <input class="inp" id="pvdMo" type="number" min="0" step="500" placeholder="0">
+            </div>
+            <div class="assetrow"><div class="anm">→ มูลค่า PVD ณ วันเกษียณ</div><div class="res" style="grid-column:2 / -1;color:var(--violet)" id="r_pvd">0 บาท</div></div>
+
+            <div class="assetrow">
+              <div class="anm">RMF / Thai ESG <small>ผลตอบแทน 6% ต่อปี</small></div>
+              <input class="inp" id="rmfNow" type="number" min="0" step="1000" placeholder="0">
+              <input class="inp" id="rmfMo" type="number" min="0" step="500" placeholder="0">
+            </div>
+            <div class="assetrow"><div class="anm">→ มูลค่า RMF / Thai ESG ณ วันเกษียณ</div><div class="res" style="grid-column:2 / -1;color:var(--violet)" id="r_rmf">0 บาท</div></div>
+
+            <div class="assetrow">
+              <div class="anm">เงินออมและการลงทุน <small>ออม/ลงทุนสม่ำเสมอต่อเดือน · 6% ต่อปี</small></div>
+              <input class="inp" id="savNow" type="number" min="0" step="1000" placeholder="0">
+              <input class="inp" id="savMo" type="number" min="0" step="500" placeholder="0">
+            </div>
+            <div class="assetrow"><div class="anm">→ มูลค่าเงินออมและการลงทุน ณ วันเกษียณ</div><div class="res" style="grid-column:2 / -1;color:var(--violet)" id="r_sav">0 บาท</div></div>
+
+            <div class="assetrow">
+              <div class="anm">เงินก้อนปัจจุบันที่เก็บไว้เกษียณ <small>เงินฝาก กองทุน หุ้น เงินชดเชย โบนัส · 6% ต่อปี</small></div>
+              <input class="inp" id="lumpNow" type="number" min="0" step="10000" placeholder="0">
+              <div class="res" style="color:var(--violet)" id="r_lump">0 บาท</div>
+            </div>
+
+            <div class="assetrow">
+              <div class="anm">สินทรัพย์อื่นที่เก็บไว้เกษียณ <small>กรอกเป็นมูลค่า ณ วันเกษียณโดยตรง เช่น ที่ดิน มรดก ประกันบำนาญ</small></div>
+              <div style="grid-column:2 / -1"><input class="inp" id="otherAtRet" type="number" min="0" step="10000" placeholder="0"></div>
+            </div>
+
+            <div class="total"><span>รวมสินทรัพย์ (B)</span><span class="v" id="o_B">0 บาท</span></div>
+          </div>
+        </article>
+
+        <!-- STEP 4 -->
+        <article class="sheet s4">
+          <div class="head"><span class="tag">STEP 4</span><h3>Retirement Gap</h3></div>
+          <div class="body">
+            <div class="out"><span class="k">เป้าหมายเงินเกษียณ (A)</span><span class="v" id="o_A2">0 บาท</span></div>
+            <div class="out"><span class="k">สินทรัพย์ที่มี (B)</span><span class="v" id="o_B2">0 บาท</span></div>
+            <div class="out hero"><span class="k">Retirement Gap (A) − (B)</span><span class="v" id="o_gap">0 บาท</span></div>
+            <div class="verdict short" id="verdict">
+              <span class="big" id="v_big">—</span>
+              <span id="v_txt">เลือก Level และกรอกสินทรัพย์เพื่อดูผล</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- STEP 5 -->
+        <article class="sheet s5">
+          <div class="head"><span class="tag">STEP 5</span><h3>แผนการออมเพื่อปิด Gap</h3></div>
+          <div class="body">
+            <p class="sub">คำนวณด้วยผลตอบแทน 6% ต่อปี ตรงกับ Retirement Gap Saving Table</p>
+            <div class="out hero"><span class="k">ต้องออม/ลงทุนต่อเดือน</span><span class="v" id="o_pmtM">0 บาท</span></div>
+            <div class="out"><span class="k">ต้องออม/ลงทุนต่อปี</span><span class="v" id="o_pmtY">0 บาท</span></div>
+            <div class="field">
+              <label for="startDate">วันที่เริ่มดำเนินการ</label>
+              <input class="inp" id="startDate" type="date">
+            </div>
+            <div class="note">
+              <h4>อ่านผลอย่างไรให้ถูก</h4>
+              <ul>
+                <li>ตัวเลข “ต้องออมต่อเดือน” คือเงิน<b>เพิ่มเติม</b>จากที่กรอกไว้ใน STEP 3 แล้ว</li>
+                <li>ถ้ายอดสูงเกินกำลัง ลองปรับได้ 3 ทาง คือ ลด Level เป้าหมาย ยืดอายุเกษียณออกไป หรือเพิ่มเงินออมแบบค่อยเป็นค่อยไปทุกปีที่เงินเดือนขึ้น</li>
+                <li>Workshop นี้ยังไม่รวมสิทธิประโยชน์จากประกันสังคม สามารถนำมาคำนวณเพิ่มในแผนรายบุคคลได้</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- rail -->
+      <aside class="rail">
+        <div class="summary">
+          <div class="st">สรุปแผนของคุณ</div>
+          <div class="sb">
+            <div class="srow"><span class="k">เป้าหมาย</span><span class="v" id="s_lv">Level 1</span></div>
+            <div class="srow"><span class="k">เหลือถึงเกษียณ</span><span class="v" id="s_yrs">20 ปี</span></div>
+            <div class="srow"><span class="k">ค่าใช้จ่าย/เดือน ตอนเกษียณ</span><span class="v" id="s_mo">—</span></div>
+            <div class="srow big"><span class="k">ต้องมี (A)</span><span class="v" id="s_A">—</span></div>
+            <div class="srow ok"><span class="k">มีแล้ว (B)</span><span class="v" id="s_B">—</span></div>
+            <div class="srow gap"><span class="k">ขาดอีก</span><span class="v" id="s_gap">—</span></div>
+            <div class="meter"><div class="fill" id="s_fill"></div><div class="pct" id="s_pct">0%</div></div>
+            <div class="mlabel">ความคืบหน้าสู่เป้าหมาย</div>
+            <div class="srow" style="margin-top:10px"><span class="k">ออมเพิ่ม/เดือน</span><span class="v" id="s_pmt">—</span></div>
+            <div class="actions">
+              <button class="btn primary" id="btnPrint" type="button">พิมพ์ / บันทึก PDF</button>
+              <button class="btn ghost" id="btnReset" type="button">ล้างค่า</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================== แหล่งอ้างอิง ================== -->
+<section class="sec" id="ref">
+  <div class="wrap">
+    <div class="sechead"><span class="secnum">อ้างอิง</span><h2>แหล่งอ้างอิง</h2></div>
+    <article class="sheet s6">
+      <div class="body">
+        <div class="tw">
+          <table>
+            <thead><tr><th>แหล่งอ้างอิง</th><th>รายละเอียด</th><th>URL</th></tr></thead>
+            <tbody>
+              <tr><td>กบข.</td><td>ตัวเลขฐานค่าใช้จ่ายและเงินก้อน ปี 2568 (P50/P75/P90)</td><td><a class="src" href="https://www.gpf.or.th" target="_blank" rel="noopener">https://www.gpf.or.th</a></td></tr>
+              <tr><td>ธนาคารแห่งประเทศไทย</td><td>ใช้สมมติฐานเงินเฟ้อ 2% ต่อปีเพื่อการวางแผน</td><td><a class="src" href="https://www.bot.or.th" target="_blank" rel="noopener">https://www.bot.or.th</a></td></tr>
+              <tr><td>SET</td><td>วางแผนกองทุนสำรองเลี้ยงชีพ</td><td><a class="src" href="https://www.set.or.th/th/education-research/education/happymoney/provident-fund" target="_blank" rel="noopener">https://www.set.or.th/th/education-research/education/happymoney/provident-fund</a></td></tr>
+              <tr><td>SET</td><td>โปรแกรมคำนวณทางการเงิน</td><td><a class="src" href="https://www.set.or.th/th/education-research/education/happymoney/caltools" target="_blank" rel="noopener">https://www.set.or.th/th/education-research/education/happymoney/caltools</a></td></tr>
+              <tr><td>ThaiPVD</td><td>ปัจจัยที่มีผลต่อเงิน PVD ณ วันเกษียณ</td><td><a class="src" href="https://www.thaipvd.com/article/home/%E0%B8%A5%E0%B8%B9%E0%B8%81%E0%B8%88%E0%B9%89%E0%B8%B2%E0%B8%87-%E0%B9%80%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%B9%E0%B9%89%E0%B9%80%E0%B8%81%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7%E0%B8%81%E0%B8%B1%E0%B8%9A-%E0%B8%81%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%B8%E0%B8%99%E0%B8%AA%E0%B8%B3%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%A5%E0%B8%B5%E0%B9%89%E0%B8%A2%E0%B8%87%E0%B8%8A%E0%B8%B5%E0%B8%9E/yo5193" target="_blank" rel="noopener">https://www.thaipvd.com/article/home/ลูกจ้าง-เรื่องควรรู้เกี่ยวกับ-กองทุนสำรองเลี้ยงชีพ/yo5193</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="warn">
+          <h4>ข้อจำกัดของเครื่องมือนี้</h4>
+          <p style="margin:0">ตัวเลขทั้งหมดเป็นค่าประมาณเพื่อการเรียนรู้ใน Workshop ไม่ใช่การรับประกันผลตอบแทน และไม่ใช่คำแนะนำการลงทุนรายบุคคล ผลลัพธ์จริงขึ้นอยู่กับผลตอบแทนที่เกิดขึ้นจริง อายุขัย ค่าใช้จ่ายด้านสุขภาพ ภาษี ค่าธรรมเนียม และการเปลี่ยนแปลงในชีวิตของแต่ละคน แนะนำให้ปรึกษานักวางแผนการเงินเพื่อออกแบบแผนที่เหมาะสมกับแต่ละบุคคล</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Happy Life Planner — Retirement Workshop</h4>
+      <p>เงินพร้อม เกษียณมั่นใจ · เอกสารประกอบ Workshop สำหรับผู้เริ่มต้นวางแผนการเงิน</p>
+    </div>
+    <div>
+      <h4>วิทยากร</h4>
+      <div class="cr">คุณยุทธการ เบ็ญชา</div>
+      <p>นักวางแผนการเงิน CFP</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var INFL=0.02, R_INV=0.06, R_PVD=0.05;
+  var MONTHS=237.8; // อัตราส่วนเงินก้อน : ค่าใช้จ่ายต่อเดือน ที่ถอดจากตารางต้นฉบับ (6.34ลบ./26,665 ≈ 8.80ลบ./37,014 ≈ 14.13ลบ./59,412)
+  var LV={
+    1:{n:'Level 1 · Foundation',mo:26665,lump:6340000},
+    2:{n:'Level 2 · Comfortable',mo:37014,lump:8800000},
+    3:{n:'Level 3 · Premium',mo:59412,lump:14130000}
+  };
+  var $=function(id){return document.getElementById(id);};
+  var num=function(el){var v=parseFloat(el.value);return isFinite(v)&&v>0?v:0;};
+  var baht=function(v){return Math.round(v).toLocaleString('th-TH')+' บาท';};
+
+  function fvLump(pv,r,y){return pv*Math.pow(1+r,y);}
+  function fvMonthly(pmt,r,y){
+    if(pmt<=0||y<=0) return 0;
+    var m=Math.pow(1+r,1/12)-1;
+    return pmt*((Math.pow(1+r,y)-1)/m);
+  }
+  function pmtFor(fv,r,y){
+    if(fv<=0||y<=0) return 0;
+    var m=Math.pow(1+r,1/12)-1;
+    return fv*m/(Math.pow(1+r,y)-1);
+  }
+
+  var mode='years';
+  $('modeSeg').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    mode=b.dataset.mode;
+    Array.prototype.forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});
+    $('fYears').style.display = mode==='years'?'':'none';
+    $('fAge').style.display   = mode==='age'?'':'none';
+    calc();
+  });
+
+  $('levels').addEventListener('change',function(){
+    var lv=parseInt(document.querySelector('input[name=lv]:checked').value,10);
+    Array.prototype.forEach.call(this.querySelectorAll('.lvcard'),function(c){
+      c.classList.toggle('on',parseInt(c.dataset.lv,10)===lv);
+    });
+    $('ownWrap').style.display = lv===4?'':'none';
+    calc();
+  });
+
+  function getYears(){
+    var y;
+    if(mode==='age'){
+      var ra=parseFloat($('retAge').value)||60;
+      y=ra-(parseFloat($('age').value)||0);
+    }else{
+      y=parseFloat($('years').value);
+    }
+    if(!isFinite(y)||y<0) y=0;
+    if(y>45) y=45;
+    return y;
+  }
+
+  function calc(){
+    var lv=parseInt(document.querySelector('input[name=lv]:checked').value,10);
+    var y=getYears();
+    var mult=Math.pow(1+INFL,y);
+
+    var baseMo,baseLump;
+    if(lv===4){ baseMo=num($('ownExp')); baseLump=baseMo*MONTHS; }
+    else { baseMo=LV[lv].mo; baseLump=LV[lv].lump; }
+
+    $('o_baseMo').textContent = baseMo?baht(baseMo):'— กรอกค่าใช้จ่ายของคุณ';
+    $('o_baseLump').textContent = baseLump?baht(baseLump):'—';
+
+    var moAdj=baseMo*mult, A=baseLump*mult;
+    $('o_mult').textContent = mult.toFixed(3);
+    $('o_moAdj').textContent = baht(moAdj);
+    $('o_A').textContent = baht(A);
+    $('o_A2').textContent = baht(A);
+
+    // assets
+    var pvd = fvLump(num($('pvdNow')),R_PVD,y) + fvMonthly(num($('pvdMo')),R_PVD,y);
+    var rmf = fvLump(num($('rmfNow')),R_INV,y) + fvMonthly(num($('rmfMo')),R_INV,y);
+    var sav = fvLump(num($('savNow')),R_INV,y) + fvMonthly(num($('savMo')),R_INV,y);
+    var lump= fvLump(num($('lumpNow')),R_INV,y);
+    var oth = num($('otherAtRet'));
+    var B = pvd+rmf+sav+lump+oth;
+
+    $('r_pvd').textContent=baht(pvd);
+    $('r_rmf').textContent=baht(rmf);
+    $('r_sav').textContent=baht(sav);
+    $('r_lump').textContent=baht(lump);
+    $('o_B').textContent=baht(B);
+    $('o_B2').textContent=baht(B);
+
+    var gap=A-B;
+    $('o_gap').textContent = baht(Math.max(gap,0));
+
+    var vd=$('verdict');
+    if(A<=0){
+      vd.className='verdict short';
+      $('v_big').textContent='—';
+      $('v_txt').textContent='เลือก Level และกรอกสินทรัพย์เพื่อดูผล';
+    }else if(gap>0){
+      vd.className='verdict short';
+      $('v_big').textContent='ขาดอีก '+baht(gap);
+      $('v_txt').textContent='คิดเป็น '+Math.round(gap/A*100)+'% ของเป้าหมาย เหลือเวลาสะสมอีก '+y+' ปี';
+    }else{
+      vd.className='verdict done';
+      $('v_big').textContent='ถึงเป้าหมายแล้ว';
+      $('v_txt').textContent='เกินเป้าหมายอยู่ '+baht(-gap)+' ขั้นถัดไปคือวางแผนถอนเงินหลังเกษียณและดูแลความเสี่ยงด้านสุขภาพ';
+    }
+
+    var pm = gap>0 ? pmtFor(gap,R_INV,y) : 0;
+    $('o_pmtM').textContent = y>0?baht(pm):'ถึงวันเกษียณแล้ว';
+    $('o_pmtY').textContent = y>0?baht(pm*12):'—';
+
+    // rail
+    $('s_lv').textContent = lv===4?'Personal Goal':LV[lv].n.split(' · ')[0];
+    $('s_yrs').textContent = y+' ปี';
+    $('s_mo').textContent = moAdj?baht(moAdj):'—';
+    $('s_A').textContent = A?baht(A):'—';
+    $('s_B').textContent = baht(B);
+    $('s_gap').textContent = A?baht(Math.max(gap,0)):'—';
+    $('s_pmt').textContent = (A&&gap>0&&y>0)?baht(pm):'—';
+    var pct = A>0?Math.min(100,Math.round(B/A*100)):0;
+    $('s_fill').style.width = pct+'%';
+    $('s_pct').textContent = pct+'%';
+  }
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll('#plan input[type=number]'),
+    function(el){el.addEventListener('input',calc);}
+  );
+
+  $('btnPrint').addEventListener('click',function(){window.print();});
+  $('btnReset').addEventListener('click',function(){
+    Array.prototype.forEach.call(document.querySelectorAll('#plan input[type=number]'),function(el){el.value='';});
+    $('years').value=20; $('age').value=40; $('retAge').value=60;
+    document.querySelector('input[name=lv][value="1"]').checked=true;
+    Array.prototype.forEach.call(document.querySelectorAll('.lvcard'),function(c){c.classList.toggle('on',c.dataset.lv==='1');});
+    $('ownWrap').style.display='none';
+    $('startDate').value='';
+    calc();
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
